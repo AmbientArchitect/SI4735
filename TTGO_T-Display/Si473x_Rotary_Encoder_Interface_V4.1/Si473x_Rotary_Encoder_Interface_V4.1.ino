@@ -573,6 +573,7 @@ BBandnumber bb[] = {
   { 24 , Xfbband, 80 , 160 , Yfbband , 30 ,   0}, //14
   { 26 , Xfbband, 80 , 160 , Yfbband , 30 ,  30}, //15
   { 27 , Xfbband, 80 , 160 , Yfbband , 30 ,  60}, //16
+  { 30 , Xfbband, 80 , 160 , Yfbband , 30 ,  60}, //   CB UK (ATS-100)
   { 29 , Xfbband, 80 , 160 , Yfbband , 30 ,  90}  //17
 };
 int selectedBroad = 0;
@@ -661,7 +662,8 @@ Band band[] = {
   {  "11M", SW_BAND_TYPE,  AM, 25670, 26100, 25800,  5, 0, 0}, //       11M   26
   {   "CB", SW_BAND_TYPE,  AM, 26200, 27990, 27200,  1, 0, 0}, // CB band     27
   {  "10M", SW_BAND_TYPE, USB, 28000, 30000, 28500,  1, 0, 0}, // Ham   10M   28
-  {   "SW", SW_BAND_TYPE,  AM,  1730, 30000, 15500,  5, 0, 0}  // Whole SW    29
+  {   "SW", SW_BAND_TYPE,  AM,  1730, 30000, 15500,  5, 0, 0}, // Whole SW    29
+  {"CB UK", SW_BAND_TYPE,  AM, 27601, 27991, 27781,  1, 0, 0}  // UK CB 27/81 30 (ATS-100: starts on ch 19, 27.78125 MHz)
 };
 //======================================================= End THE Band Definitions     ========================
 
@@ -1229,6 +1231,7 @@ void useBand()  {
   if (band[bandIdx].bandType == SW_BAND_TYPE) {   
     band[bandIdx].currentStep = ssIdxAM;
   }
+  if (bandIdx == 30) band[bandIdx].currentStep = 1; // ATS-100: CB UK channels are 1 kHz off the 5 kHz grid
   if (band[bandIdx].bandType == FM_BAND_TYPE)
   {
     bfoOn = false;

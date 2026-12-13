@@ -15,6 +15,7 @@ All changes are in `Si473x_Rotary_Encoder_Interface_V4.1.ino`.
 | `tft.setRotation(3)` instead of `1` | `setup()` | With 1 the screen is upside down on the ATS-100. Stock V3 used `setRotation(-1)`, which is the same as 3. |
 | FM stereo blend lowered: RSSI stereo 49→40 dBµV, mono 30→24 dBµV; SNR stereo 27→22 dB, mono 14→10 dB | `useBand()`, FM branch | Gives stereo on weaker stations, with a little more hiss. |
 | FM seek settings re-applied: 100 kHz spacing, RSSI 5 dBµV, SNR 3 dB | `useBand()`, FM branch, and `setup()` | `setFM()` power-cycles the chip, which resets seek to 200 kHz spacing and RSSI 20 dBµV. Seek then skipped every station on an odd 100 kHz frequency. |
+| New "CB UK" band (band 30): 27.601–27.991 MHz, AM, always a 1 kHz step, starts on channel 19 (27.781). It is listed after CB in the BROAD menu | `band[]`, `bb[]`, `useBand()` | UK 27/81 CB channels sit 1 kHz off the 5 kHz shortwave grid. The Si4732 has no FM on shortwave, so listen in AM and tune 2–3 kHz off the channel (slope detection). The band's manual BFO isn't saved, to keep the saved-settings layout unchanged. |
 | FM presets replaced with 10 Oxford/Oxfordshire stations | `preset[]` | The upstream list is the author's local stations in Brazil. |
 
 The presets are for the Oxford (Beckley) transmitter, from Wikipedia's transmitter and UK station lists (Dec 2026):
