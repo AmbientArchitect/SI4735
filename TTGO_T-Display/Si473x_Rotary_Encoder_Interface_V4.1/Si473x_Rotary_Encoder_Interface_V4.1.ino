@@ -672,30 +672,22 @@ typedef struct // Preset data
   const char *PresetName;
 } FM_Preset ;
 
-FM_Preset preset[] = {
-  8570 , "RB" ,
-  8990 , "Jovem Pan" ,
-  9250 , "Cidade" ,
-  9170 , "Educadora" ,
-  9910 , "CBN" ,
- 10030 , "JPan News" ,
- 10370 , "Nova" ,
- 10670 , "Band FM" ,
- 10790 , "Top FM" ,
- 10750 , "Antena 1" ,
-  9650 , "Terra FM" ,
-  8850 , "Cultura" ,
-  8890 , "Noticia" ,
-  8930 , "Nativa" ,
-  9030 , "Vox 90" ,
-  9330 , "Laser FM" ,
-  9570 , "Mundial" ,
-  9770 , "Cristal FM" ,
-  9830 , "Massa FM" ,
-  9970 , "Clube FM" ,
- 10190 , "Educativa" ,
- 10430 , "Dumont FM" ,
- 10510 , "105 FM"
+FM_Preset preset[] = {   // London (Wrotham / Crystal Palace), researched Dec 2026
+   9880 , "BBC R1" ,
+   8910 , "BBC R2" ,
+   9130 , "BBC R3" ,
+   9350 , "BBC R4" ,
+   9490 , "BBC Ldn" ,
+   9580 , "Capital" ,
+   9690 , "Cap Xtra" ,
+   9730 , "LBC" ,
+  10000 , "Hits" ,
+  10090 , "Classic" ,
+  10220 , "Smooth" ,
+  10490 , "Radio X" ,
+  10540 , "Magic" ,
+  10580 , "GHR" ,
+  10620 , "Heart" ,
 };
 //======================================================= END FM Presets     ======================================
 
@@ -921,7 +913,7 @@ void setup() {
   //tft.setRotation(3); // Rotate 270
 
 #ifdef IhaveTDisplayTFT
-  tft.setRotation(1);
+  tft.setRotation(3); // ATS-100: match stock (upside down otherwise)
 #endif
 
 
@@ -1103,7 +1095,7 @@ void setup() {
   si4735.setSeekAmRssiThreshold(50);
   si4735.setSeekAmSrnThreshold(20);
   si4735.setSeekFmRssiThreshold(5);
-  si4735.setSeekFmSrnThreshold(5);
+  si4735.setSeekFmSNRThreshold(3);
   xTaskCreate(SaveInEeprom, "SaveInEeprom", 2048, NULL, 1, NULL);
   // xTaskCreate(batteryMonitor, "batteryMonitor", 2048, NULL, 1, NULL);
   delay(10);
@@ -1252,8 +1244,19 @@ void useBand()  {
     si4735.setFMDeEmphasis(1);
     si4735.setSeekFmLimits(band[bandIdx].minimumFreq, band[bandIdx].maximumFreq);
     ssbLoaded = false;
+    // ATS-100 local change: setFM() power-cycles the chip and resets seek properties to
+    // defaults (200 kHz spacing, RSSI 20 dBuV, SNR 3 dB). Re-apply them on every FM setup.
+    si4735.setSeekFmSpacing(10);          // 100 kHz, so odd frequencies like 89.1 are found
+    si4735.setSeekFmRssiThreshold(5);     // stop on signals from 5 dBuV
+    si4735.setSeekFmSNRThreshold(3);      // and 3 dB SNR
     si4735.RdsInit();
     si4735.setRdsConfig(1, 2, 2, 2, 2);
+    // ATS-100 local change: blend to stereo at weaker signals than the chip defaults
+    // (RSSI stereo 49->40 dBuV, mono 30->24 dBuV; SNR stereo 27->22 dB, mono 14->10 dB)
+    si4735.setFmBlendRssiStereoThreshold(40);
+    si4735.setFmBLendRssiMonoThreshold(24);
+    si4735.setFmBlendSnrStereoThreshold(22);
+    si4735.setFmBLendSnrMonoThreshold(10);
   }
   else
   {
