@@ -15,7 +15,22 @@ All changes are in `Si473x_Rotary_Encoder_Interface_V4.1.ino`.
 | `tft.setRotation(3)` instead of `1` | `setup()` | With 1 the screen is upside down on the ATS-100. Stock V3 used `setRotation(-1)`, which is the same as 3. |
 | FM stereo blend lowered: RSSI stereo 49→40 dBµV, mono 30→24 dBµV; SNR stereo 27→22 dB, mono 14→10 dB | `useBand()`, FM branch | Gives stereo on weaker stations, with a little more hiss. |
 | FM seek settings re-applied: 100 kHz spacing, RSSI 5 dBµV, SNR 3 dB | `useBand()`, FM branch, and `setup()` | `setFM()` power-cycles the chip, which resets seek to 200 kHz spacing and RSSI 20 dBµV. Seek then skipped every station on an odd 100 kHz frequency. |
-| FM presets replaced with 15 London stations | `preset[]` | The upstream list is the author's local stations in Brazil. |
+| FM presets replaced with 10 Oxford/Oxfordshire stations | `preset[]` | The upstream list is the author's local stations in Brazil. |
+
+The presets are for the Oxford (Beckley) transmitter, from Wikipedia's transmitter and UK station lists (Dec 2026):
+
+| No. | Station | MHz |
+| --- | --- | --- |
+| 0 | BBC Radio 1 | 99.2 |
+| 1 | BBC Radio 2 | 89.5 |
+| 2 | BBC Radio 3 | 91.7 |
+| 3 | BBC Radio 4 | 93.9 |
+| 4 | BBC Radio Oxford | 95.2 |
+| 5 | Classic FM | 101.3 |
+| 6 | Heart | 102.6 |
+| 7 | Greatest Hits Radio | 106.8 |
+| 8 | Hits Radio Oxfordshire | 107.9 |
+| 9 | BBC Radio Berkshire (Henley relay, south Oxfordshire) | 94.6 |
 
 ## Building
 

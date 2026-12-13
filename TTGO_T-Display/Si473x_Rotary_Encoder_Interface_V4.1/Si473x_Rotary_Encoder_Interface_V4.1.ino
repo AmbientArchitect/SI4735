@@ -672,22 +672,17 @@ typedef struct // Preset data
   const char *PresetName;
 } FM_Preset ;
 
-FM_Preset preset[] = {   // London (Wrotham / Crystal Palace), researched Dec 2026
-   9880 , "BBC R1" ,
-   8910 , "BBC R2" ,
-   9130 , "BBC R3" ,
-   9350 , "BBC R4" ,
-   9490 , "BBC Ldn" ,
-   9580 , "Capital" ,
-   9690 , "Cap Xtra" ,
-   9730 , "LBC" ,
-  10000 , "Hits" ,
-  10090 , "Classic" ,
-  10220 , "Smooth" ,
-  10490 , "Radio X" ,
-  10540 , "Magic" ,
-  10580 , "GHR" ,
-  10620 , "Heart" ,
+FM_Preset preset[] = {   // Oxford (Beckley transmitter) and Oxfordshire, researched Dec 2026
+   9920 , "BBC R1" ,
+   8950 , "BBC R2" ,
+   9170 , "BBC R3" ,
+   9390 , "BBC R4" ,
+   9520 , "BBC Oxf" ,
+  10130 , "Classic" ,
+  10260 , "Heart" ,
+  10680 , "GHR" ,
+  10790 , "Hits" ,
+   9460 , "BBC Berk" ,
 };
 //======================================================= END FM Presets     ======================================
 
